@@ -140,7 +140,7 @@ Refer to src/plugin.h and libsylph/*.h for the functions list.
 Call syl_plugin_signal_connect() to use the following signals.
 
 Example:
-<pre>   syl_plugin_signal_connect(&quot;plugin-load&quot;, G_CALLBACK(plugin_load_cb), data);</pre>
+<pre>   syl_plugin_signal_connect("plugin-load", G_CALLBACK(plugin_load_cb), data);</pre>
 
 ---
 <pre> void (* plugin_load)    (GObject *obj, GModule *module);</pre>
@@ -204,7 +204,7 @@ Example:
      ...
  }
  
-     g_signal_connect(syl_app_get(), &quot;init-done&quot;, G_CALLBACK(init_done_cb),
+     g_signal_connect(syl_app_get(), "init-done", G_CALLBACK(init_done_cb),
                       data);
 ```
 
