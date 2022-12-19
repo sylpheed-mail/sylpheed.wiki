@@ -328,19 +328,19 @@ following process:
   * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
   */
  
- #include &lt;glib.h&gt;
- #include &lt;gtk/gtk.h&gt;
+ #include <glib.h>
+ #include <gtk/gtk.h>
  
- #include &quot;sylmain.h&quot;
- #include &quot;plugin.h&quot;
- #include &quot;test.h&quot; /* test.h is empty */
- #include &quot;folder.h&quot;
+ #include "sylmain.h"
+ #include "plugin.h"
+ #include "test.h" /* test.h is empty */
+ #include "folder.h"
  
  static SylPluginInfo info = {
-         &quot;Test Plugin&quot;,
-         &quot;1.0.0&quot;,
-         &quot;Hiroyuki Yamamoto&quot;,
-         &quot;Test plug-in for Sylpheed plug-in system&quot;
+         "Test Plugin",
+         "1.0.0",
+         "Hiroyuki Yamamoto",
+         "Test plug-in for Sylpheed plug-in system"
  };
  
  static void init_done_cb(GObject *obj, gpointer data);
@@ -358,48 +358,48 @@ following process:
         const gchar *ver;
         gpointer mainwin;
  
-        g_print(&quot;test plug-in loaded!\n&quot;);
+        g_print("test plug-in loaded!\n");
  
         list = folder_get_list();
-        g_print(&quot;folder list = %p\n&quot;, list);
-        for (cur = list; cur != NULL; cur = cur-&gt;next) {
-                Folder *folder = FOLDER(cur-&gt;data);
+        g_print("folder list = %p\n", list);
+        for (cur = list; cur != NULL; cur = cur->next) {
+                Folder *folder = FOLDER(cur->data);
                 gchar *id = folder_get_identifier(folder);
-                g_print(&quot;folder id = %s\n&quot;, id);
+                g_print("folder id = %s\n", id);
         }
  
         ver = syl_plugin_get_prog_version();
-        g_print(&quot;program ver: %s\n&quot;, ver);
+        g_print("program ver: %s\n", ver);
  
         mainwin = syl_plugin_main_window_get();
-        g_print(&quot;mainwin: %p\n&quot;, mainwin);
+        g_print("mainwin: %p\n", mainwin);
         syl_plugin_main_window_popup(mainwin);
  
-        syl_plugin_add_menuitem(&quot;/Tools&quot;, NULL, NULL, NULL);
-        syl_plugin_add_menuitem(&quot;/Tools&quot;, &quot;Plugin test&quot;, create_window, NULL);
+        syl_plugin_add_menuitem("/Tools", NULL, NULL, NULL);
+        syl_plugin_add_menuitem("/Tools", "Plugin test", create_window, NULL);
  
-        g_signal_connect(syl_app_get(), &quot;init-done&quot;, G_CALLBACK(init_done_cb),
+        g_signal_connect(syl_app_get(), "init-done", G_CALLBACK(init_done_cb),
                          NULL);
-        g_signal_connect(syl_app_get(), &quot;app-exit&quot;, G_CALLBACK(app_exit_cb),
+        g_signal_connect(syl_app_get(), "app-exit", G_CALLBACK(app_exit_cb),
                          NULL);
-        syl_plugin_signal_connect(&quot;folderview-menu-popup&quot;,
+        syl_plugin_signal_connect("folderview-menu-popup",
                                   G_CALLBACK(menu_popup_cb), NULL);
-        syl_plugin_signal_connect(&quot;compose-created&quot;,
+        syl_plugin_signal_connect("compose-created",
                                   G_CALLBACK(compose_created_cb), NULL);
-        syl_plugin_signal_connect(&quot;compose-destroy&quot;,
+        syl_plugin_signal_connect("compose-destroy",
                                   G_CALLBACK(compose_destroy_cb), NULL);
  
-        g_print(&quot;test plug-in loading done\n&quot;);
+        g_print("test plug-in loading done\n");
  }
  
  void plugin_unload(void)
  {
-        g_print(&quot;test plug-in unloaded!\n&quot;);
+        g_print("test plug-in unloaded!\n");
  }
  
  SylPluginInfo *plugin_info(void)
  {
-        return &amp;info;
+        return &info;
  }
  
  gint plugin_interface_version(void)
@@ -409,43 +409,43 @@ following process:
  
  static void init_done_cb(GObject *obj, gpointer data)
  {
-        g_print(&quot;test: %p: app init done\n&quot;, obj);
+        g_print("test: %p: app init done\n", obj);
  }
  
  static void app_exit_cb(GObject *obj, gpointer data)
  {
-        g_print(&quot;test: %p: app will exit\n&quot;, obj);
+        g_print("test: %p: app will exit\n", obj);
  }
  
  static void menu_popup_cb(GObject *obj, GtkItemFactory *ifactory,
                           gpointer data)
  {
-        g_print(&quot;test: %p: folderview menu popup\n&quot;, obj);
+        g_print("test: %p: folderview menu popup\n", obj);
  }
  
  static void compose_created_cb(GObject *obj, gpointer compose)
  {
         gchar *text;
  
-        g_print(&quot;test: %p: compose created (%p)\n&quot;, obj, compose);
+        g_print("test: %p: compose created (%p)\n", obj, compose);
  
         text = syl_plugin_compose_entry_get_text(compose, 0);
-        g_print(&quot;test: compose To: %s\n&quot;, text);
+        g_print("test: compose To: %s\n", text);
         g_free(text);
  #if 0
-        syl_plugin_compose_entry_set(compose, &quot;test-plugin@test&quot;, 1);
-        syl_plugin_compose_entry_append(compose, &quot;second@test&quot;, 1);
+        syl_plugin_compose_entry_set(compose, "test-plugin@test", 1);
+        syl_plugin_compose_entry_append(compose, "second@test", 1);
  #endif
  }
  
  static void compose_destroy_cb(GObject *obj, gpointer compose)
  {
-        g_print(&quot;test: %p: compose will be destroyed (%p)\n&quot;, obj, compose);
+        g_print("test: %p: compose will be destroyed (%p)\n", obj, compose);
  }
  
  static void button_clicked(GtkWidget *widget, gpointer data)
  {
-        g_print(&quot;button_clicked\n&quot;);
+        g_print("button_clicked\n");
         /* syl_plugin_app_will_exit(TRUE); */
  }
  
@@ -454,13 +454,13 @@ following process:
         GtkWidget *window;
         GtkWidget *button;
  
-        g_print(&quot;creating window\n&quot;);
+        g_print("creating window\n");
  
         window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-        button = gtk_button_new_with_label(&quot;Click this button&quot;);
+        button = gtk_button_new_with_label("Click this button");
         gtk_window_set_default_size(GTK_WINDOW(window), 400, 200);
         gtk_container_add(GTK_CONTAINER(window), button);
-        g_signal_connect(G_OBJECT(button), &quot;clicked&quot;,
+        g_signal_connect(G_OBJECT(button), "clicked",
                          G_CALLBACK(button_clicked), NULL);
         gtk_widget_show_all(window);
  }
