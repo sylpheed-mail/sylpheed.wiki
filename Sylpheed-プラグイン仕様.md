@@ -99,7 +99,7 @@ GModule 構造体へのポインタのリストが返ります。
 <pre> gint syl_plugin_add_symbol              (const gchar *name, gpointer sym);</pre>
 
 ライブラリにシンボル名とそれに関連付けられるポインタ値を登録します。
--
+
 <pre> gpointer syl_plugin_lookup_symbol       (const gchar *name);</pre>
 
 syl_plugin_add_symbol() で登録したシンボルを検索し、ポインタ値を返します。
@@ -138,8 +138,6 @@ Sylpheed ではこの値を Sylpheed 本体側の値と比較し、互換性の�
       プラグインのプラグインインタフェースバージョンが 0x0103 の場合 NG
 ```
 
----
-
 ## プラグインから利用する関数
 
 関数の一覧は src/plugin.h もしくは libsylph/*.h を参照してください。
@@ -161,6 +159,7 @@ Sylpheed ではこの値を Sylpheed 本体側の値と比較し、互換性の�
      syl_plugin_signal_connect(&quot;plugin-load&quot;, G_CALLBACK(plugin_load_cb), data);
 ```
 
+---
 <pre> void (* plugin_load)    (GObject *obj, GModule *module);</pre>
 
 syl_plugin_load() でプラグインをロードしたときに発行されるシグナルです。
@@ -230,6 +229,7 @@ GObject を渡して使用します。
                       data);
 ```
 
+---
 <pre> void (* init_done) (GObject *obj)</pre>
 
 アプリケーションの初期化が完了した時点で発行されます。
