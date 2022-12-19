@@ -156,7 +156,7 @@ Sylpheed ではこの値を Sylpheed 本体側の値と比較し、互換性の�
      ...
  }
  
-     syl_plugin_signal_connect(&quot;plugin-load&quot;, G_CALLBACK(plugin_load_cb), data);
+     syl_plugin_signal_connect("plugin-load", G_CALLBACK(plugin_load_cb), data);
 ```
 
 ---
@@ -225,7 +225,7 @@ GObject を渡して使用します。
      ...
  }
  
-     g_signal_connect(syl_app_get(), &quot;init-done&quot;, G_CALLBACK(init_done_cb),
+     g_signal_connect(syl_app_get(), "init-done", G_CALLBACK(init_done_cb),
                       data);
 ```
 
