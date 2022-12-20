@@ -1,9 +1,8 @@
 Welcome to the sylpheed wiki!
 
-
 [Sylpheed Home Page](https://sylpheed.sraoss.jp/)
 
-* Japanese
+## Japanese
   * [[Sylpheed]]
   * [[Sylpheed/Win32]]
   * [[Sylpheed プラグイン仕様]]
@@ -11,6 +10,7 @@ Welcome to the sylpheed wiki!
   * [[Wishlist]]
   * [[GTK+ Tips]]
   * [[QandA (VERY old)]]
-* English
+
+## English
   * [[Sylpheed Plug-in Specification]]
   * [[Sylpheed ConfirmedList]]
