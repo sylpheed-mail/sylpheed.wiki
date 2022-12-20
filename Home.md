@@ -9,8 +9,8 @@ Welcome to the sylpheed wiki!
   * [[Sylpheed プラグイン仕様]]
   * [[TODO]]
   * [[Wishlist]]
-  * [[Sylpheed ConfirmedList]]
   * [[GTK+ Tips]]
   * [[QandA (VERY old)]]
 * English
   * [[Sylpheed Plug-in Specification]]
+  * [[Sylpheed ConfirmedList]]
